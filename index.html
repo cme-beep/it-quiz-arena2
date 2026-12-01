@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Quiz Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob one"></div><div class="blob two"></div>
+  <div class="toolbar">
+    <button type="button" id="theme-btn" class="small">🌙 Dark mode</button>
+    <button type="button" id="music-btn" class="small" aria-pressed="false">🎷 Play jazz</button>
+    <input type="range" id="volume" min="0" max="100" value="40" aria-label="Music volume">
+  </div>
+
+  <main class="card" id="app">
+
+    <section id="login-screen">
+      <h1>IT Quiz Arena 🍋</h1>
+      <p>Take a breath, relax, and learn at your own pace.</p>
+      <div class="tabs">
+        <button type="button" id="tab-student" class="tab active">Student</button>
+        <button type="button" id="tab-admin" class="tab">Admin</button>
+      </div>
+      <form id="student-form">
+        <label>Full name <input id="student-name" required maxlength="60" autocomplete="name"></label>
+        <label>Student ID number <input id="student-id" required maxlength="30"></label>
+        <button class="primary">Start learning</button>
+      </form>
+      <form id="admin-form" hidden>
+        <label>Admin password <input id="admin-pass" type="password" required></label>
+        <button class="primary">Log in</button>
+      </form>
+      <p id="login-error" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="home-screen" hidden>
+      <h2 id="welcome"></h2>
+      <p id="time-note"></p>
+      <div id="topics" class="list"></div>
+      <h3>My summary</h3>
+      <div id="my-summary"></div>
+      <div class="row">
+        <button type="button" id="download-btn">Download my results</button>
+        <button type="button" class="logout">Log out</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" hidden>
+      <div class="top"><span id="progress"></span><span id="timer"></span></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <h2 id="question"></h2>
+      <div id="options" class="list"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <button type="button" id="next-btn" class="primary" hidden>Next</button>
+      <button type="button" id="quit-btn" class="link">Leave quiz</button>
+    </section>
+
+    <section id="result-screen" hidden>
+      <h2>Nice work! 🌸</h2>
+      <p id="score" class="big"></p>
+      <p id="message"></p>
+      <h3>Quiz summary</h3>
+      <div id="review"></div>
+      <div class="row">
+        <button type="button" id="retry-btn">Try again</button>
+        <button type="button" id="home-btn">Back to topics</button>
+      </div>
+    </section>
+
+    <section id="admin-screen" hidden>
+      <div class="top"><h2>Admin dashboard</h2><button type="button" class="logout small">Log out</button></div>
+      <div class="tabs">
+        <button type="button" id="tab-results" class="tab active">Students</button>
+        <button type="button" id="tab-manage" class="tab">Quiz manager</button>
+      </div>
+
+      <div id="results-panel">
+        <div id="stats" class="stats"></div>
+        <label>Search by name or ID <input id="search"></label>
+        <div id="students"></div>
+        <div class="row">
+          <button type="button" id="csv-btn">Export CSV (Excel)</button>
+          <label class="file">Import student results <input type="file" id="import-results" accept=".json" multiple></label>
+          <button type="button" id="clear-btn">Delete all records</button>
+        </div>
+      </div>
+
+      <div id="manage-panel" hidden>
+        <p id="draft-note" class="note"></p>
+        <label>Seconds per question (0 = no timer) <input type="number" id="time-limit" min="0" max="600"></label>
+        <label>Topic <select id="topic-select"></select></label>
+        <div class="row">
+          <button type="button" id="new-topic">New topic</button>
+          <button type="button" id="rename-topic">Rename topic</button>
+          <button type="button" id="delete-topic">Delete topic</button>
+        </div>
+        <div id="question-list"></div>
+        <form id="question-form">
+          <h3 id="form-title">Add a question</h3>
+          <label>Question <input id="f-q" required></label>
+          <label>Option A <input class="f-opt" required></label>
+          <label>Option B <input class="f-opt" required></label>
+          <label>Option C <input class="f-opt" required></label>
+          <label>Option D <input class="f-opt" required></label>
+          <label>Correct answer
+            <select id="f-answer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          </label>
+          <label>Explanation <input id="f-why" required></label>
+          <button class="primary">Save question</button>
+          <button type="button" id="cancel-edit" class="link">Clear form</button>
+        </form>
+        <h3>Publish your changes</h3>
+        <p>Download the new <code>questions.js</code>, replace the old file in your project, then commit and push.</p>
+        <div class="row">
+          <button type="button" id="publish-btn">Download questions.js</button>
+          <button type="button" id="discard-btn">Discard my changes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order matters: data, shared helpers, then pages -->
+  <script src="questions.js"></script>
+  <script src="common.js"></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+  <script src="theme.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
